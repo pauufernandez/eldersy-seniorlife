@@ -19,7 +19,7 @@ Eldersy desenvolupa tecnologia senzilla per a persones grans que viuen soles. Tr
 ## 3. Origen de la idea
 
 Com va sorgir Eldersy?
-Vam fer un Brainstorming i d'alla vam treure la nostra empresa. (Fet en un bloc de notes. Dia 05/12/26)
+Vam fer un Brainstorming i d'alla vam treure la nostra empresa. (Fet en un bloc de notes. Dia 02/12/26)
 
 <img src="image.png" alt="brainstorming" width="400">
 
@@ -29,7 +29,7 @@ L'estimació l'ha fa tot el equip
 Fem un Product Backlog on imprimim totes les funcionalitats que haura de tenir la nostra empresa pel dia 18 de Dic. 
 De cada funcionalitat especifiquem la seva prioritat, estat i estimació del que ha de fer.
 Estimem la dificultat amb planning Poker
-Utilitzem Trello. (Dia 07/12/26)
+Utilitzem Trello. (Dia 03/12/26)
 
 <img src="image-1.png" alt="alt text" width="450">
 <img src="image-2.png" alt="alt text" width="450">
