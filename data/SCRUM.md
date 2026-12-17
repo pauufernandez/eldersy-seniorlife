@@ -12,9 +12,9 @@ Eldersy desenvolupa tecnologia senzilla per a persones grans que viuen soles. Tr
 
 | Rol | Persona | Responsabilitat | Feina feta |
 |---|---|---|---|
-| Scrum Master | Pau Yi | Facilita les reunions i treu obstacles | [OMPLIR] |
-| Product Owner | Ivan Arias | Prioritza el backlog i accepta la feina | [OMPLIR] |
-| Developer | Pau Fernández | Desenvolupa el producte | [OMPLIR] |
+| Scrum Master | Pau Yi | Facilita les reunions, treu obstacles, vetlla perquè se segueixi Scrum i fa visible el progrés de l'equip | Actualitzar el tauler, portar les reunions puntuals, dirigir la retrospectiva i preparar la demo |
+| Developer | Pau Fernández | Desenvolupa el producte | Diagrames (preguntes 5 a 9), wireframes i codi amb els seus tests |
+| Product Owner | Ivan Arias | Prioritza el backlog i accepta la feina | Requisits, conflictes i dependències, llista de casos d'ús i descripcions DCUS |
 
 ## 3. Origen de la idea
 
@@ -83,7 +83,7 @@ Un cop validats els casos d'ús de l'Sprint 1, aquest sprint se centra en defini
   - [x] Crear el tauler a Trello amb l'estat real de cada element
   - [x] Estimar el backlog amb Planning Poker
   - [ ] Provar l'aplicació entre tots tres i anotar els errors
-  - [ ] Fer la retrospectiva
+  - [x] Fer la retrospectiva
   - [x] Preparar la demo
 
 **Per què el repositori comença aquí**
@@ -117,4 +117,5 @@ Data: 17/12/2026
 | Què ha anat bé | Què cal millorar | Què farem diferent |
 |---|---|---|
 | Els últims sprints han anat molt més fluids i ens hem coordinat millor | Al principi ens vam coordinar malament i vam anar molt apurats de temps; tampoc vam registrar el seguiment des del principi | Tauler actualitzat des del primer dia, millor repartiment inicial de la feina i un commit per tasca acabada |
-| Vam saber prioritzar una versió prèvia coherent i funcional per ensenyar al client | No hem pogut acabar totes les funcionalitats previstes | Definir millor l'abast de cada sprint i fer reunions curtes (dailies) per no acumular feina al final |
+| Vam saber prioritzar una versió prèvia coherent i funcional per ensenyar al client | No hem pogut acabar totes les funcionalitats previstes | Definir millor l'abast de cada sprint i ajustar les expectatives des del principi |
+| En general ens hem organitzat bé i ens hem anat entenent entre nosaltres | No hem fet *Daily Scrums*; només hem fet alguna trucada puntual per WhatsApp per veure com anava, però res rutinari ni formal | Fixar una *Daily Scrum* curta (10-15 min) i periòdica per detectar bloquejos i seguir el progrés de forma constant |
