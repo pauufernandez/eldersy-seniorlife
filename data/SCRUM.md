@@ -80,8 +80,6 @@ Un cop validats els casos d'ús de l'Sprint 1, aquest sprint se centra en defini
 - **Resultat:** pregunta 11 (codi del mòdul de salut amb 51 tests), revisió de la memòria i organització del projecte
 - **Tasques:**
   - [x] Pujar la memòria i el codi al repositori
-  - [x] Crear el tauler a Trello amb l'estat real de cada element
-  - [x] Estimar el backlog amb Planning Poker
   - [ ] Provar l'aplicació entre tots tres i anotar els errors
   - [x] Fer la retrospectiva
   - [x] Preparar la demo
