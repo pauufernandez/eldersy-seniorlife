@@ -13,7 +13,7 @@ Eldersy desenvolupa tecnologia senzilla per a persones grans que viuen soles. Tr
 | Rol | Persona | Responsabilitat | Feina feta |
 |---|---|---|---|
 | Scrum Master | Pau Yi | Facilita les reunions, treu obstacles, vetlla perquè se segueixi Scrum i fa visible el progrés de l'equip | Actualitzar el tauler, portar les reunions puntuals, dirigir la retrospectiva i preparar la demo |
-| Developer | Pau Fernández | Desenvolupa el producte | Diagrames (preguntes 5 a 9), wireframes i codi amb els seus tests |
+| Developer | Pau Fernández | Desenvolupa el producte | Diagrames, wireframes i codi amb els seus tests |
 | Product Owner | Ivan Arias | Prioritza el backlog i accepta la feina | Requisits, conflictes i dependències, llista de casos d'ús i descripcions DCUS |
 
 ## 3. Origen de la idea
