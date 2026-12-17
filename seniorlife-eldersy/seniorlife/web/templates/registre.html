@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block titol %}Registre mèdic{% endblock %}
+{% block contingut %}
+{% set csrf %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endset %}
+<h1>El meu registre mèdic</h1>
+<p>Estat: <strong>{{ r.estat.value }}</strong></p>
+{% if r.estat.name in ('INICIAT', 'DESACTIVAT') %}
+<section><h2>Consentiment</h2>
+  <p>Si acceptes, Eldersy recollirà el formulari mèdic, la medicació i les mesures del wearable.</p>
+  <ul><li>El metge assignat podrà veure totes aquestes dades.</li>
+  <li>Els familiars que el metge designi com a cuidadors podran veure les constants vitals i rebre alertes.</li>
+  <li>Si una alerta és de risc alt, s'avisarà els serveis d'urgència.</li>
+  <li>Podràs canviar els permisos o desactivar-ho tot quan vulguis.</li></ul>
+  <form method="post" action="{{ url_for('web.consentiment') }}" class="fila">{{ csrf }}
+    <button name="accepta" value="si">Accepto</button><button name="accepta" value="no" class="secundari">No accepto</button></form></section>
+{% elif r.estat.name == 'ESBORRANY' %}
+<section><h2>1. Formulari i medicació</h2>
+  {% if r.malalties %}<dl><dt>Malalties</dt><dd>{{ r.malalties }}</dd><dt>Historial</dt><dd>{{ r.historial or '-' }}</dd>
+  <dt>Medicació</dt><dd class="linies">{{ text_medicacio or 'Cap medicació' }}</dd></dl>{% endif %}
+  <a class="boto" href="{{ url_for('web.formulari', usuari_id=g.persona.id) }}">{{ 'Canviar les dades' if r.malalties else 'Omplir el formulari' }}</a>
+  {% if r.malalties and not r.confirmat %}<form method="post" action="{{ url_for('web.confirmar') }}">{{ csrf }}<p>Ho ha omplert un familiar. Revisa-ho abans de continuar.</p><button>Les dades són correctes</button></form>{% endif %}</section>
+{% endif %}
+{% if r.motiu_proves and r.estat.name == 'PENDENT_PROVES' %}<p class="avis">El metge demana: {{ r.motiu_proves }}</p>{% endif %}
+{% if dates is not none %}
+<section><h2>Tria una data per a la videoconferència</h2>
+  {% if dates %}<form method="post" action="{{ url_for('web.cita') }}" class="graella">{{ csrf }}
+  {% for d in dates[:9] %}<button name="franja" value="{{ d.id }}">{{ d.inici|data }}</button>{% endfor %}</form>
+  {% else %}<p>Ara no hi ha dates. Torna a mirar-ho més endavant; les teves dades queden desades.</p>{% endif %}</section>
+{% elif r.estat.name == 'PENDENT_REVISIO' %}<p>La teva cita és el <strong>{{ r.cita|data }}</strong>.</p>
+{% elif r.estat.name == 'PENDENT_WEARABLE' %}<p>Falta vincular el wearable.</p><a class="boto" href="{{ url_for('web.dades', usuari_id=g.persona.id) }}">Vincular</a>{% endif %}
+{% endblock %}

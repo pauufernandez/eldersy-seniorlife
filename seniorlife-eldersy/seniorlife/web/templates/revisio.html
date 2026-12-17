@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block titol %}Revisió{% endblock %}
+{% block contingut %}
+{% set csrf %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endset %}
+{% set editable = r.estat.name in ('PENDENT_REVISIO', 'PENDENT_PROVES') %}
+<h1>Revisió de {{ usuari.nom }}</h1>
+<p>Estat: <strong>{{ r.estat.value }}</strong> · Cita: {{ r.cita|data }}</p>
+<section><h2>Formulari i medicació</h2>
+<form method="post" class="columna" action="{{ url_for('web.accio_revisio', usuari_id=usuari.id, accio='dades') }}">{{ csrf }}<fieldset {{ '' if editable else 'disabled' }}>
+  <label>Malalties <textarea name="malalties" rows="2">{{ r.malalties }}</textarea></label>
+  <label>Historial <textarea name="historial" rows="2">{{ r.historial }}</textarea></label>
+  <label>Posologia <small>nom; dosi; hores</small><textarea name="medicacio" rows="2">{{ text_medicacio }}</textarea></label>
+  <button>Desar dades</button></fieldset></form></section>
+<section><h2>Llindars</h2>
+{% if r.llindars %}<table><tr><th>Constant</th><th>Llindar</th><th>Rang</th><th>Risc</th></tr>
+{% for l in r.llindars %}<tr><td>{{ l.constant }}{{ '' if l.valor == 'valor' else ' (' ~ l.valor ~ ')' }}</td><td>{{ l.nom }}</td><td>{{ '%g'|format(l.minim) }} a {{ '%g'|format(l.maxim) }}</td><td>{{ l.risc.value }}</td></tr>{% endfor %}</table>{% endif %}
+{% if editable %}<form method="post" class="fila" action="{{ url_for('web.accio_revisio', usuari_id=usuari.id, accio='llindar') }}">{{ csrf }}
+  <label>Constant <select name="constant">{% for c, v, u in valors %}<option value="{{ c }}|{{ v }}">{{ c }}{{ '' if v == 'valor' else ' ' ~ v }} ({{ u }})</option>{% endfor %}</select></label>
+  <label>Nom <input name="nom" required></label><label>Mínim <input name="minim" inputmode="decimal" size="5" required></label>
+  <label>Màxim <input name="maxim" inputmode="decimal" size="5" required></label>
+  <label>Risc <select name="risc">{% for x in riscos %}<option>{{ x.value }}</option>{% endfor %}</select></label><button>Afegir</button></form>{% endif %}</section>
+<section><h2>Cuidadors que reben alertes</h2>
+<form method="post" class="fila" action="{{ url_for('web.accio_revisio', usuari_id=usuari.id, accio='cuidadors') }}">{{ csrf }}<fieldset {{ '' if editable else 'disabled' }}>
+  {% for p in familiars %}<label class="casella"><input type="checkbox" name="cuidador" value="{{ p.id }}" {{ 'checked' if p.id in r.cuidadors }}> {{ p.nom }}</label>{% endfor %}<button>Desar</button></fieldset></form></section>
+{% if editable %}<section class="fila">
+<form method="post" action="{{ url_for('web.accio_revisio', usuari_id=usuari.id, accio='validar') }}">{{ csrf }}<button>Validar el perfil</button></form>
+<form method="post" class="fila" action="{{ url_for('web.accio_revisio', usuari_id=usuari.id, accio='proves') }}">{{ csrf }}<label>Proves necessàries <input name="motiu"></label><button class="secundari">Demanar proves</button></form></section>{% endif %}
+{% endblock %}

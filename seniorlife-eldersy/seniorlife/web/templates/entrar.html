@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block titol %}Entrar{% endblock %}
+{% block contingut %}
+<h1>Qui ets?</h1>
+<p>Accés de demostració amb persones fictícies.</p>
+<form method="post" class="graella"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+  {% for p in persones %}<button name="persona" value="{{ p.id }}" class="gran">{{ p.nom }}<small>{{ p.rol.value }}</small></button>{% endfor %}
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block titol %}Inici{% endblock %}
+{% block contingut %}
+<h1>Hola, {{ g.persona.nom }}</h1>
+{% if g.persona.rol.value == 'personal sanitari' %}
+<h2>Registres assignats</h2>
+{% if registres %}<table><tr><th>Persona</th><th>Estat</th><th>Cita</th><th></th></tr>
+{% for r in registres %}<tr><td>{{ r.usuari_id|capitalize }}</td><td>{{ r.estat.value }}</td><td>{{ r.cita|data if r.cita else '-' }}</td>
+<td><a class="boto" href="{{ url_for('web.revisio', usuari_id=r.usuari_id) }}">Revisar</a></td></tr>{% endfor %}</table>
+{% else %}<p>No tens cap registre assignat.</p>{% endif %}
+<form method="post" action="{{ url_for('web.clau') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Clau temporal d'una alerta <input name="clau" required></label><button>Veure dades</button></form>
+{% endif %}
+<h2>Persones que segueixes</h2>
+{% for u in usuaris %}<p>{{ u.nom }}
+  <a class="boto" href="{{ url_for('web.dades', usuari_id=u.id) }}">Veure dades</a>
+  {% if g.persona.rol.value == 'familiar' %}<a class="boto secundari" href="{{ url_for('web.formulari', usuari_id=u.id) }}">Ajudar amb el formulari</a>{% endif %}</p>
+{% else %}<p>Encara no segueixes ningú.</p>{% endfor %}
+{% include "_avisos.html" %}
+{% endblock %}

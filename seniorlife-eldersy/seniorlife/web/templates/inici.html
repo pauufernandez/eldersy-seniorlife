@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block titol %}Inici{% endblock %}
+{% block contingut %}
+<h1>Hola, {{ g.persona.nom.split()[0] }}</h1>
+<nav class="graella">
+  <a class="gran" href="{{ url_for('web.registre') }}">El meu registre mèdic</a>
+  <a class="gran" href="{{ url_for('web.dades', usuari_id=g.persona.id) }}">Les meves dades de salut</a>
+  <a class="gran" href="{{ url_for('web.permisos') }}">Qui em monitoritza</a>
+</nav>
+{% include "_avisos.html" %}
+{% endblock %}

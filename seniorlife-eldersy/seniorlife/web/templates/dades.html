@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block titol %}Dades de salut{% endblock %}
+{% block contingut %}
+<h1>Dades de salut{{ ' de ' ~ usuari.nom if usuari }}</h1>
+{% for tipus, mesures in grups.items() %}<section><h2>{{ tipus.value|capitalize }}</h2>
+{% if mesures %}<table><tr><th>Quan</th><th>Constant</th><th>Valor</th></tr>{% for m in mesures[:10] %}<tr><td>{{ m.data_hora|data }}</td><td>{{ m.constant }}</td><td>{{ m.text }}</td></tr>{% endfor %}</table>
+{% else %}<p>Encara no hi ha mesures.</p>{% endif %}</section>{% endfor %}
+{% if usuari and usuari.id == g.persona.id %}
+<section><h2>Wearable (simulat)</h2>
+<form method="post" class="fila" action="{{ url_for('web.dispositiu') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><label>Número de sèrie <input name="num_serie" required></label><button>Vincular</button></form>
+<form method="post" class="fila" action="{{ url_for('web.simular') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Constant <select name="constant">{% for c in constants %}<option>{{ c.nom }}</option>{% endfor %}</select></label><label>Valor <small>pressió: 120/80</small> <input name="valors" required></label><button>Enviar mesura</button></form></section>{% endif %}
+{% endblock %}

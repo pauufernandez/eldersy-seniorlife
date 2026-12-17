@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block titol %}Qui em monitoritza{% endblock %}
+{% block contingut %}
+{% set csrf %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endset %}
+<h1>Qui em monitoritza</h1>
+{% if confirmacio %}<section class="avis" role="alertdialog"><p><strong>{{ confirmacio.text }}</strong> Vols continuar?</p>
+<form method="post" class="fila">{{ csrf }}{% for k, v in confirmacio.camps %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+<button name="confirmat" value="si">Sí, continuar</button><a class="boto secundari" href="{{ url_for('web.permisos') }}">No, deixar-ho igual</a></form></section>{% endif %}
+{% for p, actuals in files %}<section><h2>{{ p.nom }} <small>{{ p.rol.value }}</small></h2>
+<p>Últim accés: {{ ultims[p.id].data_hora|data if p.id in ultims else 'cap' }}</p>
+<form method="post" class="fila">{{ csrf }}<input type="hidden" name="persona" value="{{ p.id }}">
+{% for t in tipus %}<label class="casella"><input type="checkbox" name="tipus" value="{{ t.value }}" {{ 'checked' if t in actuals }}> {{ t.value|capitalize }}</label>{% endfor %}
+<button>Desar</button></form></section>{% endfor %}
+<form method="post">{{ csrf }}<button class="perill" name="accio" value="desactivar">Desactivar tot el seguiment</button></form>
+<h2>Últims accessos</h2>
+<table><tr><th>Quan</th><th>Qui</th><th>Què</th></tr>{% for a, nom in accessos %}<tr><td>{{ a.data_hora|data }}</td><td>{{ nom }}</td><td>{{ a.accio }}</td></tr>{% else %}<tr><td colspan="3">Cap accés.</td></tr>{% endfor %}</table>
+{% endblock %}

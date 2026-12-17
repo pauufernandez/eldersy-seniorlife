@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block titol %}Formulari{% endblock %}
+{% block contingut %}
+<h1>Formulari mèdic</h1>
+<form method="post" class="columna"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Malalties conegudes <small>Si no en tens cap, escriu «Cap».</small><textarea name="malalties" rows="2">{{ dades.malalties }}</textarea></label>
+  <label>Historial <small>Operacions, al·lèrgies…</small><textarea name="historial" rows="2">{{ dades.historial }}</textarea></label>
+  <label>Medicació <small>Una línia per medicament: nom; dosi; hores. Deixa-ho buit si no prens res.</small>
+  <textarea name="medicacio" rows="3" placeholder="Medicament A; 1 comprimit; 08:00, 20:00">{{ dades.medicacio }}</textarea></label>
+  <button>Desar</button></form>
+{% endblock %}

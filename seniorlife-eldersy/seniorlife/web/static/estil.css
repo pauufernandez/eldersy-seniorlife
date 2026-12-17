@@ -1,0 +1,27 @@
+:root { --blau: #1c4e80; --fons: #f6f7f9; --vora: #8a94a0; --text: #1a1a1a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 20px/1.45 "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--fons); }
+header { display: flex; gap: 1rem; align-items: center; padding: .75rem 1.5rem; background: #fff; border-bottom: 2px solid var(--blau); }
+.marca { margin-right: auto; font-size: 1.5rem; font-weight: 700; color: var(--blau); text-decoration: none; }
+main { max-width: 1000px; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+main > h2 { margin-top: 1.75rem; }
+section { background: #fff; border: 1px solid var(--vora); border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+button, .boto { display: inline-block; min-height: 52px; padding: .6rem 1.2rem; font: inherit; font-weight: 600; color: #fff; background: var(--blau); border: 2px solid var(--blau); border-radius: 8px; cursor: pointer; text-decoration: none; }
+.secundari { color: var(--blau); background: #fff; }
+.perill { background: #a3211b; border-color: #a3211b; }
+:focus-visible { outline: 4px solid #e08a00; outline-offset: 2px; }
+.graella { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.gran { min-height: 130px; display: grid; place-content: center; text-align: center; font-size: 1.3rem; font-weight: 600; color: var(--text); background: #fff; border: 3px solid var(--blau); border-radius: 12px; text-decoration: none; }
+small { display: block; font-size: .85em; font-weight: 400; color: #444; }
+h2 small, label small { display: inline; }
+.fila { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin: .5rem 0; }
+.columna, .columna fieldset { display: grid; gap: .75rem; }
+fieldset { border: 0; padding: 0; margin: 0; } .fila fieldset { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+fieldset:disabled button { display: none; }
+input:not([type=checkbox]), select, textarea { display: block; font: inherit; padding: .45rem .6rem; border: 2px solid var(--vora); border-radius: 6px; max-width: 100%; }
+textarea { width: 100%; }
+.casella { display: flex; gap: .5rem; align-items: center; min-height: 52px; } .casella input { width: 26px; height: 26px; }
+table { width: 100%; border-collapse: collapse; background: #fff; } th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--vora); }
+.avis { padding: .8rem 1rem; background: #e7f0f8; border-left: 6px solid var(--blau); } .avis.error { background: #fbe9e7; border-color: #a3211b; }
+.avisos li { margin-bottom: .5rem; overflow-wrap: anywhere; } .linies { white-space: pre-line; } dt { font-weight: 700; }

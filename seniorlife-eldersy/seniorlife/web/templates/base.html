@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titol %}Eldersy{% endblock %} · Eldersy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estil.css') }}">
+</head>
+<body>
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+<header>
+  <a class="marca" href="{{ url_for('web.inici') }}">Eldersy</a>
+  {% if g.persona %}
+  <span>{{ g.persona.nom }}</span>
+  <form method="post" action="{{ url_for('web.sortir') }}">{{ csrf() }}<button class="secundari">Sortir</button></form>
+  {% endif %}
+</header>
+<main>
+  {% for tipus, text in get_flashed_messages(with_categories=true) %}
+  <p class="avis {{ tipus }}" role="status">{% if tipus == 'error' %}Atenció: {% endif %}{{ text }}</p>
+  {% endfor %}
+  {% block contingut %}{% endblock %}
+</main>
+</body>
+</html>

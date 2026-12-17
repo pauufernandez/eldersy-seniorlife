@@ -1,0 +1,2 @@
+<h2>Avisos</h2>
+{% if avisos %}<ul class="avisos">{% for a in avisos[:8] %}<li>{{ a }}</li>{% endfor %}</ul>{% else %}<p>No tens cap avís.</p>{% endif %}
