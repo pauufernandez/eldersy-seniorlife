@@ -25,7 +25,7 @@ Vam fer un Brainstorming i d'alla vam treure la nostra empresa. (Fet en un bloc 
 
 ## 4. Product backlog
 
-La prioritat és una proposta: l'ha de confirmar el Product Owner. L'estimació l'ha de fer l'equip.
+L'estimació l'ha fa tot el equip
 Fem un Product Backlog on imprimim totes les funcionalitats que haura de tenir la nostra empresa pel dia 18 de Dic. 
 De cada funcionalitat especifiquem la seva prioritat, estat i estimació del que ha de fer.
 Estimem la dificultat amb planning Poker
@@ -40,13 +40,13 @@ Hem agrupat la feina en tres sprints, amb durades diferents.
 
 | Sprint | Final | Objectiu | Preguntes |
 |---|---|---|---|
-| 1 | 8 de desembre | Entendre el problema, aclarir les necessitats de la nostra empresa, i poder mostrar-li al client una idea formal | 1 a 5 |
-| 2 | 16 de desembre | Dissenyar el comportament, el model de dades del domini i els wireframes visuals de l'aplicació | 6 a 10 |
+| 1 | 4 de desembre | Entendre el problema, aclarir les necessitats de la nostra empresa, i poder mostrar-li al client una idea formal | 1 a 5 |
+| 2 | 15 de desembre | Dissenyar el comportament, el model de dades del domini i els wireframes visuals de l'aplicació | 6 a 10 |
 | 3 | 18 de desembre | Implementar el prototip funcional, revisar i polir tota la memòria, i preparar la demo final per al client | Totes |
 
 ### Sprint 1: entendre el problema
 
-- **Entrega:** 8 de desembre de 2026
+- **Entrega:** 4 de desembre de 2026
 - **Objectiu:** acordar amb el client què ha de fer el sistema
 - **Resultat:** preguntes 1 a 5 (requisits, conflictes, casos d'ús i DCUS)
 
@@ -54,13 +54,13 @@ Hem agrupat la feina en tres sprints, amb durades diferents.
 
 Les preguntes 1 a 5 defineixen *què* ha de fer el sistema, i de la 6 a la 11 es defineix *com*. Els diagrames d'activitat i de seqüència, les classes i el codi es basen en els casos d'ús. Un canvi del client en un cas d'ús obligaria a refer-los. Tallar aquí permet que el client ho validi abans de dissenyar i programar.
 
-**SPRINT BACKLOG** (Dia 08/12/2026)
+**SPRINT BACKLOG** (Dia 04/12/2026)
 
 <img src="image-3.png" alt="alt text" width="450">
 
 ### Sprint 2: disseny del sistema i wireframes
 
-- **Entrega:** 16 de desembre de 2026
+- **Entrega:** 15 de desembre de 2026
 - **Objectiu:** dissenyar el comportament, el model de dades del domini i els wireframes visuals de l'aplicació
 - **Resultat:** preguntes 6 a 10 (diagrames d'activitat i de seqüència, model del domini i wireframes)
 - **Canvi a partir del feedback:** les associacions entre actors i casos d'ús ja no porten punta de fletxa
@@ -69,7 +69,7 @@ Les preguntes 1 a 5 defineixen *què* ha de fer el sistema, i de la 6 a la 11 es
 
 Un cop validats els casos d'ús de l'Sprint 1, aquest sprint se centra en definir *com* funcionarà internament el sistema i com es veurà. Fer els diagrames, el model del domini i els wireframes abans de programar ens evita haver de refer codi més endavant i deixa tota la base llesta per implementar el prototip a l'Sprint 3.
 
-**SPRINT BACKLOG** (Dia 16/12/2026)
+**SPRINT BACKLOG** (Dia 15/12/2026)
 
 <img src="image-4.png" alt="alt text" width="450">
 
@@ -91,7 +91,7 @@ Un cop validats els casos d'ús de l'Sprint 1, aquest sprint se centra en defini
 Les preguntes 1 a 10 són principalment documentació i es van treballar fora de Git. Vam crear el repositori en aquesta fase final, quan ja disposàvem del codi de la pregunta 11 per pujar, i per això té pocs commits. 
 PD: Tot aquest .md es va fer en un Google Docs, passat a un .md per millorar la formalitat amb el client.
 
-**SPRINT BACKLOG** (Dia 18/12/2026)
+**SPRINT BACKLOG** (Dia 17/12/2026)
 
 <img src="image-5.png" alt="alt text" width="450">
 
